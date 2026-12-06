@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fi" data-lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Löydä ryhmä – Käsipalloperhe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="groups"
+      data-title-fi="Löydä ryhmä – Käsipalloperhe"
+      data-title-sv="Hitta en grupp – Handbollsfamiljen"
+      data-title-en="Find a group – Handball Family">
+  <div id="mockup-bar"></div>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <h1><span lang="fi">Lähin ryhmä ja ilmainen kokeilu</span><span lang="sv">Närmaste grupp och gratis provträning</span><span lang="en">Your nearest group and a free taster</span></h1>
+        <p class="lead"><span lang="fi">Kaikki Suomen seurat, joilla on lasten käsipalloa. Valitse ryhmä ja varaa ensimmäinen kerta ilmaiseksi.</span><span lang="sv">Alla föreningar i Finland som har barnhandboll. Välj en grupp och boka första gången gratis.</span><span lang="en">Every club in Finland with kids’ handball. Choose a group and book your first session for free.</span></p>
+      </div>
+    </section>
+
+    <section class="section" id="results" style="padding-top:24px;scroll-margin-top:120px">
+      <div class="wrap finder">
+        <aside class="finder-aside">
+          <form class="card filters" id="finder-form" role="search">
+            <div class="row">
+              <div class="field">
+                <label for="f-postcode"><span lang="fi">Postinumero</span><span lang="sv">Postnummer</span><span lang="en">Postcode</span></label>
+                <input id="f-postcode" name="postcode" inputmode="numeric" maxlength="5" autocomplete="postal-code" data-ph-fi="esim. 00530" data-ph-sv="t.ex. 00530" data-ph-en="e.g. 00530">
+              </div>
+              <div class="field">
+                <label for="f-age"><span lang="fi">Lapsen ikä</span><span lang="sv">Barnets ålder</span><span lang="en">Child’s age</span></label>
+                <select id="f-age" name="age">
+                  <option value="" data-text-fi="Kaikki" data-text-sv="Alla" data-text-en="All"></option>
+                  <option>5</option><option>6</option><option>7</option><option>8</option>
+                  <option>9</option><option>10</option><option>11</option><option>12</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-lang"><span lang="fi">Ryhmän kieli</span><span lang="sv">Gruppens språk</span><span lang="en">Group language</span></label>
+              <select id="f-lang" name="glang">
+                <option value="" data-text-fi="Kaikki kielet" data-text-sv="Alla språk" data-text-en="All languages"></option>
+                <option value="fi" data-text-fi="Suomi" data-text-sv="Finska" data-text-en="Finnish"></option>
+                <option value="sv" data-text-fi="Ruotsi" data-text-sv="Svenska" data-text-en="Swedish"></option>
+              </select>
+            </div>
+            <button class="btn btn--block" type="submit">🔍 <span lang="fi">Näytä ryhmät</span><span lang="sv">Visa grupper</span><span lang="en">Show groups</span></button>
+          </form>
+
+          <div class="map" id="group-map" style="margin-top:18px" aria-label="Interactive map of group locations"></div>
+        </aside>
+
+        <div>
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+          <div class="group-list" id="group-list"></div>
+          <p class="small muted" style="margin-top:18px"><span lang="fi">Eikö sopivaa ryhmää löytynyt? <a href="mailto:perhe@example.fi">Kerro meille</a>, niin ilmoitamme, kun lähellesi avautuu ryhmä tai kokeilupäivä.</span><span lang="sv">Hittade du ingen passande grupp? <a href="mailto:perhe@example.fi">Hör av dig</a> så meddelar vi när en grupp eller provträningsdag ordnas nära dig.</span><span lang="en">Didn’t find a suitable group? <a href="mailto:perhe@example.fi">Let us know</a> and we’ll tell you when a group or taster day opens near you.</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="booking-dialog" aria-labelledby="booking-title"></dialog>
+
+  <footer id="site-footer"></footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

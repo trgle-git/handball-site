@@ -1,0 +1,10 @@
+# Mac system files
+.DS_Store
+
+# Local editor / assistant settings
+.claude/
+
+# Working files that are not part of the website
+brief.md
+design-ref.png
+crayon-ref-*.png
