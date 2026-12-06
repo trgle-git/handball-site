@@ -101,7 +101,18 @@
         const cards = steps.querySelectorAll('.step');
         const first = cards[0], last = cards[cards.length - 1];
         line.style.top = (first.offsetTop + 44) + 'px';
-        line.style.height = Math.max(0, last.offsetTop - first.offsetTop) + 'px';
+        const h = Math.max(0, last.offsetTop - first.offsetTop);
+        line.style.height = h + 'px';
+        // Spiral coil drawn to the real height, so the loops stay round
+        const loops = Math.max(2, Math.round(h / 44)), n = loops * 32, pts = [];
+        for (let i = 0; i <= n; i++) {
+          const t = i / 32 * 2 * Math.PI;
+          const x = 28 + 16 * Math.sin(t);
+          const y = 4 + (h - 8) * (i / n) - 13 * Math.cos(t) + 13;
+          pts.push(x.toFixed(1) + ' ' + Math.min(h, y).toFixed(1));
+        }
+        line.setAttribute('viewBox', '0 0 56 ' + Math.max(1, h));
+        line.querySelectorAll('path').forEach(p => p.setAttribute('d', 'M' + pts.join(' L')));
       };
       fit();
       if ('ResizeObserver' in window) new ResizeObserver(fit).observe(steps);

@@ -187,7 +187,6 @@
     </dialog>`;
 
   function mount(id, html) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
-  mount('mockup-bar', mockupBar);
   const headerEl = document.getElementById('site-header');
   if (headerEl) { headerEl.className = 'site-header'; headerEl.innerHTML = header; }
   const footerEl = document.getElementById('site-footer');
