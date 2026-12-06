@@ -93,7 +93,7 @@
           <span class="brand-sub">${b('Suomen Käsipalloliitto', 'Finlands Handbollförbund', 'Finnish Handball Federation')}</span>
         </span>
       </a>
-      <span class="fed-logo" role="img" aria-label="Federation logo placeholder">Federation<br>logo</span>
+      <img class="fed-logo" src="Image/logo.png" alt="Suomen Käsipalloliitto – Finnish Handball Federation" width="2170" height="802">
       <div class="lang-switch" role="group" aria-label="Kieli / Språk / Language">
         <button type="button" data-lang="fi" aria-label="Suomeksi">FI</button>
         <button type="button" data-lang="sv" aria-label="På svenska">SV</button>
@@ -114,15 +114,15 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <span class="fed-logo" role="img" aria-label="Federation logo placeholder">Federation<br>logo</span>
+          <img class="fed-logo" src="Image/logo.png" alt="Suomen Käsipalloliitto – Finnish Handball Federation" width="2170" height="802">
           <p>${b('Käsipalloperhe on Suomen Käsipalloliiton sivusto lasten perheille. Kokeile käsipalloa ilmaiseksi – suomeksi tai ruotsiksi.',
                  'Handbollsfamiljen är Finlands Handbollförbunds webbplats för barnfamiljer. Prova handboll gratis – på svenska eller finska.',
                  'Handball Family is the Finnish Handball Federation’s website for families with children. Try handball for free – in Finnish or Swedish groups.')}</p>
           <div class="socials" aria-label="Social media">
-            <a href="#" aria-label="Instagram">IG</a>
-            <a href="#" aria-label="TikTok">TT</a>
-            <a href="#" aria-label="Facebook">FB</a>
-            <a href="#" aria-label="YouTube">YT</a>
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.6 2h-3.4v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.6a4.5 4.5 0 0 1-4.4-4.6z"/></svg></a>
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.3h2.8V22h3.4z"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15.2V8.8l5.2 3.2-5.2 3.2z"/></svg></a>
           </div>
         </div>
         <div>
@@ -295,8 +295,14 @@
     (scope || document).querySelectorAll('.ph[data-src]').forEach(ph => {
       const img = new Image();
       img.onload = () => {
+        if (ph.classList.contains('ph--video')) {
+          // Video clips keep their play button: the image becomes the thumbnail behind it
+          ph.style.backgroundImage = `url("${img.src}")`;
+          ph.classList.add('ph--filled');
+          return;
+        }
         img.alt = ph.getAttribute('aria-label') || '';
-        img.className = 'ph-img';
+        img.className = ph.classList.contains('ph--logo') ? 'ph-img ph-img--logo' : 'ph-img';
         img.style.aspectRatio = getComputedStyle(ph).aspectRatio;
         ph.replaceWith(img);
       };

@@ -160,10 +160,8 @@ body::before {
 .brand-sub { display: block; font-family: var(--font-body); font-weight: 600; font-size: .7rem; color: var(--ink-soft); letter-spacing: .01em; margin-top: 4px; }
 
 .fed-logo {
-  display: none; align-items: center; justify-content: center; text-align: center;
-  width: 68px; height: 44px; border: 1.5px dashed var(--ink-soft); border-radius: 12px;
-  font-size: .6rem; font-weight: 800; line-height: 1.1; color: var(--ink-soft); background: #fff;
-  text-transform: uppercase; letter-spacing: .03em;
+  display: none; flex: none;
+  width: auto; height: 44px; object-fit: contain;
 }
 
 .lang-switch { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; background: #fff; flex: none; }
@@ -287,7 +285,10 @@ body::before {
 }
 .ph--logo { aspect-ratio: 3 / 2; background: #fff; }
 .ph--video { padding-top: 84px; }
+.ph--filled { background-size: cover; background-position: center; }
+.ph--filled > span { display: none; }
 .ph-img { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; }
+.ph-img--logo { object-fit: contain; background: #fff; padding: 14px; box-sizing: border-box; }
 
 /* ---------- Cards ---------- */
 .card {
@@ -563,6 +564,7 @@ dialog::backdrop { background: rgba(60, 52, 120, .40); backdrop-filter: blur(3px
 .deal-top .ph > span { font-size: .66rem; padding: 0; background: none; }
 .deal-top .ph > span b { font-size: .56rem; letter-spacing: .02em; }
 .deal-top .ph > span code { display: none; }
+.deal-top .ph-img { width: 104px; height: auto; padding: 8px; border-radius: 14px; flex: none; }
 .deal h3 { margin: 0; font-size: 1.2rem; }
 .deal .offer { font-family: var(--font-head); font-weight: 800; font-size: 1.5rem; line-height: 1.15; letter-spacing: -.02em; color: var(--ink); }
 .code-row { display: flex; gap: 8px; align-items: stretch; }
@@ -616,7 +618,7 @@ dialog::backdrop { background: rgba(60, 52, 120, .40); backdrop-filter: blur(3px
 @media (min-width: 820px) { .footer-grid { grid-template-columns: 1.2fr 1fr 1fr 1fr; } }
 .site-footer h3 { color: var(--ink); font-size: 1.05rem; margin-bottom: 12px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.site-footer .fed-logo { display: inline-flex; background: #fff; width: 110px; height: 56px; font-size: .7rem; margin-bottom: 14px; }
+.site-footer .fed-logo { display: block; background: #fff; width: auto; height: 56px; padding: 6px 10px; border-radius: 12px; box-sizing: content-box; margin-bottom: 14px; }
 .socials { display: flex; flex-wrap: wrap; gap: 8px; }
 .socials a {
   display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 12px;
@@ -624,6 +626,9 @@ dialog::backdrop { background: rgba(60, 52, 120, .40); backdrop-filter: blur(3px
   text-decoration: none; font-weight: 700; font-size: .85rem;
 }
 .socials a:hover { background: var(--pink); color: var(--ink); }
+.socials { gap: 6px; flex-wrap: nowrap; }
+.socials a { min-width: 38px; width: 38px; height: 38px; padding: 0; color: var(--ink); }
+.socials svg { display: block; }
 .footer-bottom { border-top: 1px solid rgba(17,17,17,.12); margin-top: 32px; padding-top: 20px; display: grid; gap: 12px; }
 .privacy summary { cursor: pointer; font-weight: 700; }
 .privacy p { margin: 8px 0 0; color: var(--ink-soft); max-width: 75ch; }

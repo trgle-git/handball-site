@@ -208,7 +208,7 @@
         const full = g.spots === 0;
         return `
         <article class="card group-card" id="group-${g.id}">
-          ${ph(esc(g.place.en), { cls: ['ph--wide', 'group-photo'], file: `venue-${g.id}.jpg` })}
+          ${ph(esc(g.place.en), { cls: ['ph--wide', 'group-photo'], file: 'ruskeasuo.jpeg' })}
           <div class="group-top">
             <div>
               <h3>${esc(g.club)}</h3>
